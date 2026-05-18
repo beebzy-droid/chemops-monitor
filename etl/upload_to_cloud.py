@@ -1,14 +1,22 @@
 import pandas as pd
+import os
 from sqlalchemy import create_engine, text
 import time
 
 # ─── LOCAL database ───────────────────────────────────────
-LOCAL_URL = "postgresql://postgres:admin123@localhost:5432/chemical_plant"
-#                                ↑ change to your local password
+LOCAL_URL = os.getenv(
+    "LOCAL_DATABASE_URL",
+    "postgresql://postgres:CHANGE_ME@localhost:5432/chemical_plant"
+)
 
 # ─── CLOUD database (Neon) ────────────────────────────────
-CLOUD_URL = "postgresql://neondb_owner:npg_Y04iNcCMmKuW@ep-cool-leaf-ao94k1w3.c-2.ap-southeast-1.aws.neon.tech/neondb?sslmode=require"
-#            ↑ paste your full Neon connection string
+CLOUD_URL = os.getenv("CLOUD_DATABASE_URL")
+
+if not CLOUD_URL:
+    raise ValueError(
+        "Please set CLOUD_DATABASE_URL environment variable.\n"
+        "Run: set CLOUD_DATABASE_URL=postgresql://your-connection-string"
+    )
 
 local_engine = create_engine(LOCAL_URL)
 cloud_engine = create_engine(CLOUD_URL)
@@ -32,7 +40,7 @@ for table in TABLES:
     df = pd.read_sql(f"SELECT * FROM {table}", local_engine)
     print(f"  Local rows: {len(df):,}")
 
-    # Drop the 'id' and 'created_at' columns (cloud will auto-generate)
+    # Drop auto-generated columns
     cols_to_drop = [c for c in ['id', 'created_at'] if c in df.columns]
     df = df.drop(columns=cols_to_drop)
 
