@@ -1,5 +1,4 @@
 # 🏭 ChemOps Monitor
-
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/Python-3.x-blue.svg)
 ![React](https://img.shields.io/badge/React-19-61DAFB.svg)
@@ -61,6 +60,36 @@ The two were merged through a **FastAPI backend layer** — the React dashboard 
 - Temperature is involved in 73% of all fault events
 - July had the highest fault rate at 2.9% — suggesting a seasonal effect
 - Performance (75%) is dragging OEE below the 85% target
+
+## 💼 Business Impact
+
+| Metric | Value | Business Meaning |
+|---|---|---|
+| Data processed | 314,499+ sensor readings | Full plant visibility across all units and shifts |
+| Live update speed | Every 5 seconds | Operators see problems as they happen |
+| API response time | <40ms all endpoints | Production-grade performance |
+| OEE visibility | 71.4% measured | Quantified the 13.6% gap to 85% target |
+| UAT tests passed | 8/8 | Fully validated end-to-end pipeline |
+| Deployment architecture | 3 cloud services | Enterprise-grade scalability |
+| Dashboard types | 2 (React + Tableau) | Covers both operators and management |
+
+### 💰 Financial Impact Estimate
+
+| Opportunity | Value |
+|---|---|
+| Real-time fault detection | Reduce mean time to detect (MTTD) from hours to seconds |
+| OEE improvement to 85% | +13.6% production throughput on existing assets |
+| Alarm management | Prioritized alerts prevent alarm fatigue |
+| Remote monitoring | No physical presence needed — dashboard accessible anywhere |
+
+### ✅ System Architecture Highlights
+
+- **React frontend** — Live gauges, alarms, trend charts updating every 5 seconds
+- **FastAPI backend** — RESTful API with interactive Swagger documentation
+- **PostgreSQL + Neon** — Cloud database with sub-40ms query performance
+- **Tableau analytics** — Historical KPI trends for management reporting
+- **Full cloud deployment** — Vercel + Render + Neon — zero local infrastructure
+- **Unified data layer** — Both dashboards run on the same PostgreSQL database
 
 ## 📁 Project Structure
 
@@ -150,6 +179,3 @@ back to this repository.
 
 © 2026 beebzy-droid
 🔗 https://github.com/beebzy-droid/chemops-monitor
-
----
-*Last updated: May 2026*
