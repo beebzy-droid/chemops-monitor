@@ -1,4 +1,12 @@
 # 🏭 ChemOps Monitor
+
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Python](https://img.shields.io/badge/Python-3.x-blue.svg)
+![React](https://img.shields.io/badge/React-19-61DAFB.svg)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688.svg)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791.svg)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen.svg)
+
 ### Real-Time Chemical Plant Performance Monitoring System
 
 A full-stack industrial monitoring solution simulating a Phenol Synthesis Plant with real-time sensor data, KPI calculation, alarm management, and live dashboards. Built end-to-end with PostgreSQL, FastAPI, React, and Python.
@@ -131,6 +139,17 @@ The two were merged through a **FastAPI backend layer** — the React dashboard 
 - [Data Dictionary](docs/data_dictionary.md) — every field explained
 - [ETL Documentation](docs/etl_documentation.md) — pipeline reference
 - [Dashboard User Guide](docs/dashboard_user_guide.md) — how to use
+
+## 📜 License & Attribution
+
+This project was built and designed by **beebzy-droid**.
+
+Licensed under the [MIT License](LICENSE) — you are free
+to use this code but must include attribution linking
+back to this repository.
+
+© 2026 beebzy-droid
+🔗 https://github.com/beebzy-droid/chemops-monitor
 
 ---
 *Last updated: May 2026*
