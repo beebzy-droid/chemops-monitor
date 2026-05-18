@@ -31,9 +31,14 @@ The two were merged through a **FastAPI backend layer** — the React dashboard 
 | **Version Control** | Git + GitHub |
 
 ## 🚀 Live Demo
-- **React Dashboard:** [coming soon]
-- **API Documentation:** [coming soon]
-- **Tableau Dashboard:** [coming soon]
+
+🌐 **[Live Dashboard →](https://chemops-monitor.vercel.app)**
+
+📡 **[Live API →](https://chemops-monitor-api.onrender.com)**
+
+📚 **[Interactive API Docs →](https://chemops-monitor-api.onrender.com/docs)**
+
+> ⚠️ **First load takes ~30–60 seconds** while the free-tier backend wakes up. After the first request, the dashboard updates in real-time.
 
 ## 📈 Key Results
 - **314,499** sensor readings generated and processed
@@ -87,6 +92,26 @@ The two were merged through a **FastAPI backend layer** — the React dashboard 
                      FastAPI API    Tableau BI     Validation
                           ↓
                   React Dashboard
+
+## 🌥️ Cloud Deployment Architecture
+
+    ┌──────────────────────────────────────┐
+    │  Vercel — React Frontend             │
+    │  https://chemops-monitor.vercel.app  │
+    └──────────────┬───────────────────────┘
+                   │ HTTPS / fetch every 5s
+                   ▼
+    ┌──────────────────────────────────────┐
+    │  Render — FastAPI Backend            │
+    │  https://chemops-monitor-api         │
+    │           .onrender.com              │
+    └──────────────┬───────────────────────┘
+                   │ SQL queries
+                   ▼
+    ┌──────────────────────────────────────┐
+    │  Neon — PostgreSQL Database          │
+    │  (Singapore region)                  │
+    └──────────────────────────────────────┘
 
 ## 📸 Screenshots
 
