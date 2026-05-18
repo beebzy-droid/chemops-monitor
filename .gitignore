@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.env
+.env
+
+# Data files (too large for Git)
+data/
+*.csv
+
+# Node modules
+frontend/node_modules/
+frontend/dist/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# PostgreSQL credentials
+*.pgpass
+config.ini
